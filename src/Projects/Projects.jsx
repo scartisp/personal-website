@@ -1,55 +1,97 @@
-
 import './projects.css'
 import harmoniaLogo from '../assets/harmoniaLogo.png'
 import amazon from '../assets/amazon.png'
 import voter from '../assets/voter.png'
 
+const projects = [
+    {
+        title: 'Harmonia Music',
+        file: 'harmonia.jar',
+        duration: 'Jan 2025 – May 2025',
+        tools: ['Java', 'JavaFX', 'JUnit', 'JSON', 'XML'],
+        description: 'A music-writing app where users compose, publish, and copy songs, with note and chord choices constrained by the song\'s key.',
+        highlights: [
+            'Built the song library, login, settings UI, and Song → Measure → Note/Chord editing logic.',
+            'Turned twice-weekly client meetings into prioritized requirements tracked in GitHub Projects.',
+            'Wrote 100+ JUnit tests covering the song-library and song-creation backend.',
+        ],
+        image: harmoniaLogo,
+        sourceCode: 'https://github.com/JIMorris/harmonia-music?tab=readme-ov-file',
+        demo: 'https://www.youtube.com/watch?v=FEhAVRWip8Y',
+        demoLabel: 'Watch demo',
+    },
+    {
+        title: 'Amazon Storefront Replica',
+        file: 'amazon.html',
+        duration: 'Jan 2026 – Apr 2026',
+        tools: ['JavaScript', 'Jest', 'HTML5', 'CSS3'],
+        description: 'A multi-page e-commerce app: search products, manage a cart, pick delivery dates, and track orders.',
+        highlights: [
+            'Implemented the JS for product, cart, order, and tracking pages, including delivery-date logic and a progress bar.',
+            'Fetched product data asynchronously from a REST API with event-driven DOM updates.',
+            'Persisted state with localStorage; covered core logic with 15 Jest tests.',
+        ],
+        image: amazon,
+        sourceCode: 'https://github.com/scartisp/javascript-amazon-project',
+        demo: 'https://scartisp.github.io/javascript-amazon-project/amazon.html',
+        demoLabel: 'Live site',
+    },
+    {
+        title: 'Voter Turnout Visualization',
+        file: 'turnout.py',
+        duration: 'Apr 2026',
+        tools: ['Python', 'Pandas', 'Plotly'],
+        description: 'Interactive analysis of U.S. voter turnout from 1978 to 2024, built from three U.S. Census Bureau datasets.',
+        highlights: [
+            'Built a pipeline that cleans and merges 3 inconsistently formatted Excel exports (500+ records).',
+            'Used regex to recover multi-level headers buried in a single column.',
+            'Designed 7 animated Plotly charts on turnout by income and demographic group.',
+        ],
+        image: voter,
+        sourceCode: 'https://github.com/scartisp/visualization-project',
+        demo: 'https://scartisp.github.io/visualization-project/',
+        demoLabel: 'Live site',
+    },
+];
+
 const Projects = () => {
-    const projects = [
-        {
-            title: 'Harmonia Music',
-            tools: 'Java, JSON, JavaFX, JUnit, XML, GitHub',
-            description: 'Music writting app where users can create and share songs.',
-            image: harmoniaLogo,
-            sourceCode: 'https://github.com/JIMorris/harmonia-music?tab=readme-ov-file',
-            demo: 'https://www.youtube.com/watch?v=FEhAVRWip8Y'
-        },
-        {
-            title: 'Amazon Website',
-            duration: 'January 2026-April 2026',
-            tools: 'JavaScript, Jest, Git, HTML5, CSS3',
-            description: 'Replicate of the Amazon webpage. You are able to search for items, add them to a cart, decide delivery date, and order them',
-            image: amazon,
-            sourceCode: 'https://github.com/scartisp/javascript-amazon-project',
-            demo: 'https://scartisp.github.io/javascript-amazon-project/amazon.html'
-        },
-        {
-            title: 'Voter Turnout Visualization',
-            duration: 'April 2026',
-            tools: 'Python, Pandas, Plotly',
-            description: 'Interactive analysis of U.S. voter turnout, 1978–2024, built from three U.S. Census Bureau datasets.',
-            image: voter,
-            sourceCode: 'https://github.com/scartisp/visualization-project',
-            demo: 'https://scartisp.github.io/visualization-project/'
-        }
-    ]
     return (
-        <div id='projects' className='section-div'>
+        <section id='projects' className='section-div'>
+            <p className='section-label'>// 04</p>
             <h2 className='section-titles'>Projects</h2>
-            <div id='projects-div'>
-                {projects.map((project, index) => (
-                    <div key={index} className='project-card'>
-                        <a href={project.demo} target="_blank" rel="noreferrer"><img src={project.image} className='image-demo-link'></img></a>
-                        <div className='project-info'>
-                            <h5 className='project-tools'>{project.tools}</h5>
-                            <h4 className='project-title'>{project.title}</h4>
-                            <p className='project-description'>{project.description}</p>
-                            <a href={project.sourceCode} target="_blank" rel="noreferrer" className='project-source-code'>Source Code</a>
+            <div className='projects-grid'>
+                {projects.map((project) => (
+                    <article key={project.title} className='win project-card'>
+                        <div className='win-bar'>
+                            <span className='dot'></span><span className='dot'></span><span className='dot'></span>
+                            <span className='win-name'>{project.file}</span>
                         </div>
-                    </div>
+                        <a href={project.demo} target="_blank" rel="noreferrer" className='project-image-link'>
+                            <img src={project.image} className='project-image' alt={`${project.title} preview`} />
+                        </a>
+                        <div className='project-info'>
+                            <p className='project-date'>{project.duration}</p>
+                            <h3 className='project-title'>{project.title}</h3>
+                            <p className='project-description'>{project.description}</p>
+                            <ul className='project-highlights'>
+                                {project.highlights.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                            <div className='tag-row'>
+                                {project.tools.map((tool) => (
+                                    <span key={tool} className='tag'>{tool}</span>
+                                ))}
+                            </div>
+                            <div className='project-links'>
+                                <a href={project.demo} target="_blank" rel="noreferrer" className='project-link'>{project.demoLabel} ↗</a>
+                                <a href={project.sourceCode} target="_blank" rel="noreferrer" className='project-link'>Source ↗</a>
+                            </div>
+                        </div>
+                    </article>
                 ))}
             </div>
-        </div>
+        </section>
     );
 }
 

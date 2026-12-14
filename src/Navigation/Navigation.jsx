@@ -1,37 +1,45 @@
 import './navigation.css'
 import githubLogo from '../assets/github-logo.png'
 import liLogo from '../assets/li-logo.png'
-import downloadIcon from '../assets/download-icon.png'
+
+const links = [
+    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#experience', label: 'Experience' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#contact', label: 'Contact' },
+];
 
 const Navigation = () => {
     return (
-        <header>
-            <nav className='site-header'>
-                <a href='#home' className="logo a-link">Simion Cartis</a>
-                <ul className='nav-list-element header-nav'>
-                    <li> <a href='#about' className='a-link'>About</a></li>
-                    <li> <a href='#skills' className='a-link'> Skills </a></li>
-                    <li> <a href='#experience' className='a-link'>Experience</a></li>
-                    <li> <a href='#projects' className='a-link'>Projects</a></li>
-                    <li> <a href='#contact' className='a-link'>Contact</a></li>
+        <header className='site-header'>
+            <nav className='site-header-inner'>
+                <a href='#home' className='nav-logo'>
+                    SC<span className='nav-cursor'>_</span>
+                </a>
+                <ul className='header-nav'>
+                    {links.map((link, index) => (
+                        <li key={link.href}>
+                            <a href={link.href} className='a-link'>
+                                <span className='nav-num'>0{index + 1}</span>{link.label}
+                            </a>
+                        </li>
+                    ))}
                 </ul>
-                <ul className='nav-list-element header-link-icons'>
+                <ul className='header-link-icons'>
                     <li>
-                        <a href='https://github.com/scartisp' target="_blank" rel="noreferrer">
-                            <img src={githubLogo} className='link-icons' alt='GitHub'></img>
+                        <a href='https://github.com/scartisp' target="_blank" rel="noreferrer" aria-label='GitHub'>
+                            <img src={githubLogo} className='link-icons' alt='GitHub' />
                         </a>
                     </li>
                     <li>
-                        <a href='https://www.linkedin.com/in/simioncartis' target="_blank" rel="noreferrer">
-                            <img src={liLogo} className='link-icons' alt='LinkedIn'></img>
+                        <a href='https://www.linkedin.com/in/simioncartis' target="_blank" rel="noreferrer" aria-label='LinkedIn'>
+                            <img src={liLogo} className='link-icons' alt='LinkedIn' />
                         </a>
                     </li>
                     <li>
-                        <a href='/Simion_Cartis_Resume.pdf' download='Simion_Cartis_Resume.pdf'>
-                            <div className='download-div'>
-                                <img src={downloadIcon} className='link-icons' alt='Download Resume'></img>
-                                <span className='popup-text'>resume</span>
-                            </div>
+                        <a href='/Simion_Cartis_Resume.pdf' target="_blank" rel="noreferrer" className='btn btn-primary nav-resume'>
+                            Resume
                         </a>
                     </li>
                 </ul>

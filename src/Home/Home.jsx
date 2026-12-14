@@ -2,21 +2,64 @@
 
 import './home.css'
 
+const stats = [
+    { value: '4.0', label: 'GPA · CS @ USC' },
+    { value: '540+', label: 'automated tests in research code' },
+    { value: 'May 2027', label: 'graduation' },
+];
+
 const Home = () => {
     return (
-        <div id='home' className='home'>
-            <div className="home-inner">
-                <div className="name-div">
-                    <h1 className="home-name">
+        <section id='home' className='home'>
+            <div className='home-inner'>
+                <div className='home-text'>
+                    <p className='home-status'>
+                        <span className='status-dot'></span>
+                        Open to new-grad software engineering roles
+                    </p>
+                    <h1 className='home-name'>
                         Simion <span className='last-name'>Cartis</span>
                     </h1>
+                    <h2 className='adjectives'>Software Engineer · AI Researcher</h2>
+                    <p className='blurb'>
+                        I ship production features and build AI systems that hold up.
+                        Last summer I owned an end-to-end Android feature at <strong>Textron E-Z-GO</strong>;
+                        now I'm building a sandboxed multi-agent LLM platform at USC's MLEG Lab.
+                    </p>
+                    <div className='home-cta'>
+                        <a href='#experience' className='btn btn-primary'>See my work</a>
+                        <a href='#contact' className='btn'>Get in touch</a>
+                    </div>
                 </div>
-                <div className='sub-name-content'>
-                    <h2 className='adjectives'>Student, Developer, Innovator</h2>
-                    <p className='blurb'>Translating my Industry and academic experience into reliable software solutions. Senior at the University of South Carolina </p>
+
+                <div className='win home-terminal' aria-hidden='true'>
+                    <div className='win-bar'>
+                        <span className='dot'></span><span className='dot'></span><span className='dot'></span>
+                        <span className='win-name'>simion@usc:~</span>
+                    </div>
+                    <pre className='terminal-body'>
+<span className='prompt'>$</span> whoami{'\n'}
+simion cartis — cs senior, ai concentration{'\n\n'}
+<span className='prompt'>$</span> cat experience.log{'\n'}
+[2026] swe intern     textron e-z-go{'\n'}
+[2026] researcher     usc mleg lab{'\n\n'}
+<span className='prompt'>$</span> ls stack/{'\n'}
+java  kotlin  c#  python{'\n'}
+react  docker  pytorch{'\n\n'}
+<span className='prompt'>$</span> <span className='term-cursor'>█</span>
+                    </pre>
                 </div>
             </div>
-        </div>
+
+            <ul className='home-stats'>
+                {stats.map((stat) => (
+                    <li key={stat.label}>
+                        <span className='stat-value'>{stat.value}</span>
+                        <span className='stat-label'>{stat.label}</span>
+                    </li>
+                ))}
+            </ul>
+        </section>
     );
 }
 

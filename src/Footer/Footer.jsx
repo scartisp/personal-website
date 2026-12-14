@@ -2,9 +2,9 @@ import './footer.css'
 
 const Footer = () => {
     return (
-        <div id='footer' className='section-div'>
-            <h2 className='logo'>Simion Cartis</h2>
-            <span>&copy; Simion Cartis All Rights Reserved</span>
+        <div className='footer-inner'>
+            <a href='#home' className='footer-logo'>Simion Cartis</a>
+            <span className='footer-copy'>&copy; {new Date().getFullYear()} Simion Cartis · Built with React</span>
         </div>
     );
 }

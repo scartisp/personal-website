@@ -1,14 +1,28 @@
-#footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: var(--alt-bg);
-  padding: 2rem 4rem;
-  max-width: 100%;
+footer {
+  margin-top: 4rem;
+  border-top: 2px solid var(--garnet);
+  background: var(--alt-bg);
 }
 
-.logo {
+.footer-inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 1.75rem var(--page-pad);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-logo {
   font-family: var(--Handjet);
-  font-size: var(--title-size);
-  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-copy {
+  color: var(--muted);
+  font-size: 0.9rem;
 }

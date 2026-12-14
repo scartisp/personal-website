@@ -1,57 +1,116 @@
-.experience-div {
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2rem;
+  border-left: 2px dashed var(--garnet);
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  margin: 0 auto;
-}
-
-.experience-card {
-  display: flex;
-  flex-direction: row;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2rem;
   gap: 2.5rem;
-  transition: all 0.3s ease;
 }
 
-.experience-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+.timeline-item {
+  position: relative;
 }
 
-.meta-div {
-  flex: 0 0 200px;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  border-right: 1px solid var(--border);
-  padding-right: 2.5rem;
+/* square "node" on the timeline line */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-2rem - 8px);
+  top: 0.75rem;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
 }
 
-.meta-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.meta-label {
-  margin-bottom: .25rem;
+.experience-body {
+  padding: 1.5rem 1.75rem 1.75rem;
 }
 
 .experience-title {
-  margin: .25rem 0;
+  font-family: var(--Handjet);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  margin: 0;
 }
 
-.experience-subtitle {
-  margin: .75rem 0 .25rem;
+.experience-company {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0.4rem 0 0;
+}
+
+.experience-team {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0.25rem 0 0;
 }
 
 .work-description {
-  font-family: var(--Mozilla);
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
 }
 
-.detail-label {
-  font-weight: 600;
+.work-description li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.work-description li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  font-family: var(--Handjet);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.education-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.gpa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.gpa-value {
+  font-family: var(--Handjet);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.gpa-label {
+  font-family: var(--Handjet);
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .education-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

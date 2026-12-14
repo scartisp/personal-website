@@ -1,75 +1,85 @@
-#contact {
-  display: flex;
-  flex-direction: column;
-}
-
 #contact-div {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  gap: 2.5rem;
-}
-
-#get-in-touch {
-  max-width: 600px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
 }
 
 #lets-talk {
   font-family: var(--Handjet);
-  font-size: 7.5rem;
-  font-weight: 600;
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
   color: var(--accent);
-  margin: 0;
+  text-shadow: 4px 4px 0 #2a0004;
+  margin: 0 0 1rem;
 }
 
 #lets-talk-p {
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin: 0 0 2rem;
 }
 
-.send-email {
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.form-body {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  max-width: 600px;
+  padding: 1.5rem;
 }
 
 .send-email label {
-  font-size: 1.75rem;
-}
-
-#name,
-#email {
-  height: 40px;
+  font-family: var(--Handjet);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
 }
 
 #name,
 #email,
 #message {
-  margin-bottom: .5rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.75rem;
   font-family: var(--Mozilla);
-  font-size: 1.25rem;
-  border: 2px solid black;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  transition: border-color 0.2s ease;
+}
+
+#name:focus,
+#email:focus,
+#message:focus {
+  outline: none;
+  border-color: var(--accent);
 }
 
 #message {
-  height: 200px;
+  min-height: 160px;
+  resize: vertical;
 }
 
 #send-button {
-  background-color: white;
-  border: 2px solid black;
-  padding: .25rem;
-  font-family: var(--Mozilla);
-  font-size: 2rem;
-  transition: all 0.3s ease;
+  align-self: flex-start;
+  margin-top: 0.25rem;
 }
 
-#send-button:hover {
-  cursor: pointer;
-  background-color: black;
-  color: var(--accent);
-  font-weight: 600;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+.form-result {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  #contact-div {
+    grid-template-columns: 1fr;
+  }
 }

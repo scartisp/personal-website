@@ -1,90 +1,101 @@
 import './experience.css'
 
-const Experience = () => {
-    const workExperience = [
-        {
-            title: 'Software Engineer Intern',
-            company: 'Textron, E-Z-GO',
-            duration: 'June 2026-August 2026',
-            location: 'Augusta, GA',
-            work: ['Built Android logic and UI for a new golf-distance-adjustment feature, combining hole elevation data with live GPS altitude to calculate elevation-adjusted yardage for all TruPin-equipped courses.', 'Queried the site-wide course database via LINQ, retrieving per-hole pin altitude for TruPin-enabled courses and sending it to tablets on startup.', 'Built a UDP-based service that relays hourly Perry Weather API wind speed/direction data to tablets on request.', 'Wrote a client-side pathway polling the server every 5 minutes to render live beverage-cart locations on the tablet map view.'],
-            tools: 'Java, Kotlin, C#/.NET, Azure DevOps'
-
-        },
-        {
-            title: 'Undergraduate Research',
-            company: 'University of South Carolina MLEG Laboratory',
-            duration: 'September 2026-present',
-            location: 'Columbia, SC',
-            work: ['Built a tool-calling harness with a provider-capability registry, giving an LLM agent access to 5 external APIs.', "Designed a sequential workflow engine passing shared state between tool calls, persisting every step's I/O and bounding cross-turn context to 5 requests", "Enforced API safeguards: 100-result caps, 10-page pagination limits, 10MB response rejection, and compute timeouts to stop runaway external calls."]
-        }
-    ];
-    const education = {
-        university: 'University of South Carolina',
-        expectedGrad: 'May 2027',
+const workExperience = [
+    {
+        title: 'Undergraduate Researcher',
+        company: 'University of South Carolina · MLEG Laboratory',
+        duration: 'Sep 2026 – Present',
         location: 'Columbia, SC',
-        degree: 'Bachelor of Science in Computer Science',
-        concentration: 'Artificial Intelligence',
-        GPA: '4.0/4.0',
-        CourseWork: 'Data Structures & Algorithms, Operating Systems, Software Engineering, Artificial Intelligence, Machine Learning Systems'
-    };
+        team: 'Python backend · React frontend',
+        work: [
+            'Built a multi-agent LLM system where planner, critic, and engineer agents design materials-science experiments and write Python that calls 5 research databases and ML simulation services.',
+            'Sandboxed AI-generated code in an isolated Docker runtime (no network or credentials, syscall filtering, CPU/memory/time limits), routing every tool call through validated, budgeted backend code.',
+            'Built provenance checks that trace every reported number back to its source output, backed by 540+ automated tests.',
+        ],
+        tools: ['Python', 'React', 'Docker', 'LLM agents'],
+    },
+    {
+        title: 'Software Engineer Intern',
+        company: 'Textron Specialized Vehicles · E-Z-GO',
+        duration: 'Jun 2026 – Aug 2026',
+        location: 'Augusta, GA',
+        team: 'Android team · 6-person Agile team',
+        work: [
+            'Owned a "plays like" golf-distance feature end-to-end: queried the site-wide course database via LINQ for per-hole pin altitude on every TruPin-enabled course, combined it with live tablet GPS altitude, and shipped the adjusted yardage in the tablet UI.',
+            'Built a UDP-based service that relays hourly Perry Weather API wind speed and direction data to tablets on request.',
+            'Wrote a client-side pathway that polls the server every 5 minutes to render live beverage-cart locations on the tablet map.',
+        ],
+        tools: ['Java', 'Kotlin', 'C#/.NET', 'LINQ', 'Azure DevOps'],
+    },
+];
+
+const education = {
+    university: 'University of South Carolina',
+    degree: 'B.S. in Computer Science · Artificial Intelligence concentration',
+    expectedGrad: 'Expected May 2027',
+    location: 'Columbia, SC',
+    GPA: '4.0 / 4.0',
+    coursework: ['Software Engineering', 'Web Development', 'Data Structures & Algorithms', 'Artificial Intelligence', 'Operating Systems', 'Machine Learning Systems'],
+};
+
+const Experience = () => {
     return (
-        
-        <div id='experience' className='section-div'>
+        <section id='experience' className='section-div'>
+            <p className='section-label'>// 03</p>
             <h2 className='section-titles'>Experience</h2>
-            <h3 className='section-subtitles'>Work Experience</h3>
-            <div className='experience-div'>
-                {workExperience.map((job, index) => (
-                    <div key={index} className='experience-card'>
-                        <div className='meta-div'>
-                            <div className='meta-block'>
-                                <h5 className='meta-label'>Duration</h5>
-                                <span className='meta-text'>{job.duration}</span>
+
+            <ol className='timeline'>
+                {workExperience.map((job) => (
+                    <li key={job.company} className='timeline-item'>
+                        <article className='win experience-card'>
+                            <div className='win-bar'>
+                                <span className='dot'></span><span className='dot'></span><span className='dot'></span>
+                                <span className='win-name'>{job.duration} · {job.location}</span>
                             </div>
-                            <div className='meta-block'>
-                                <h5 className='meta-label'>Location</h5>
-                                <span className='meta-text'>{job.location}</span>
+                            <div className='experience-body'>
+                                <h3 className='experience-title'>{job.title}</h3>
+                                <p className='experience-company'>{job.company}</p>
+                                <p className='experience-team'>{job.team}</p>
+                                <ul className='work-description'>
+                                    {job.work.map((bullet) => (
+                                        <li key={bullet}>{bullet}</li>
+                                    ))}
+                                </ul>
+                                <div className='tag-row'>
+                                    {job.tools.map((tool) => (
+                                        <span key={tool} className='tag'>{tool}</span>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
-                        <div className='details-div'>
-                            <h4 className='experience-title'>{job.title}</h4>
-                            <h5 className='experience-subtitle'>{job.company}</h5>
-                            <ul className='work-description'>
-                                {job.work.map((bullet, index) => (
-                                    <li key={index}>{bullet}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
+                        </article>
+                    </li>
                 ))}
-            </div>
+            </ol>
 
             <h3 className='section-subtitles'>Education</h3>
-            <div className='experience-div'>
-                <div className='experience-card'>
-                    <div className='meta-div'>
-                        <div className='meta-block'>
-                            <h5 className='meta-label'>Expected Graduation</h5>
-                            <span className='meta-text'>{education.expectedGrad}</span>
-                        </div>
-                        <div className='meta-block'>
-                            <h5 className='meta-label'>Location</h5>
-                            <span className='meta-text'>{education.location}</span>
+            <article className='win experience-card'>
+                <div className='win-bar'>
+                    <span className='dot'></span><span className='dot'></span><span className='dot'></span>
+                    <span className='win-name'>{education.expectedGrad} · {education.location}</span>
+                </div>
+                <div className='experience-body education-body'>
+                    <div>
+                        <h3 className='experience-title'>{education.university}</h3>
+                        <p className='experience-company'>{education.degree}</p>
+                        <div className='tag-row'>
+                            {education.coursework.map((course) => (
+                                <span key={course} className='tag'>{course}</span>
+                            ))}
                         </div>
                     </div>
-                    <div className='details-div'>
-                        <h4 className='experience-title'>{education.university}</h4>
-                        <h5 className='experience-subtitle'>{education.degree}</h5>
-                        {/*TODO: these names for the h5 and h4 elements no longer make any sense*/}
-                        <ul className='work-description education-description'>
-                            <li> <span className='detail-label'>CONCENTRATION:</span> {education.concentration}</li>
-                            <li> <span className='detail-label'>RELEVANT COURSEWORK:</span> {education.CourseWork}</li>
-                            <li><span className='detail-label'>GPA:</span> {education.GPA}</li>
-                        </ul>
+                    <div className='gpa'>
+                        <span className='gpa-value'>{education.GPA}</span>
+                        <span className='gpa-label'>GPA</span>
                     </div>
                 </div>
-            </div>
-        </div>
+            </article>
+        </section>
     );
 };
+
 export default Experience;

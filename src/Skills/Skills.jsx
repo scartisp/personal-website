@@ -1,37 +1,45 @@
-
 import './skills.css'
 
+const skillGroups = [
+    {
+        name: 'Languages',
+        items: ['Python', 'JavaScript', 'Java', 'C#', 'Kotlin', 'C++', 'MySQL', 'HTML/CSS', 'XML'],
+    },
+    {
+        name: 'Frameworks & Libraries',
+        items: ['PyTorch', '.NET', 'React', 'Node.js', 'Jest', 'JUnit', 'JavaFX'],
+    },
+    {
+        name: 'Tools',
+        items: ['Git/GitHub', 'Docker', 'Azure DevOps', 'Linux', 'Bash', 'PowerShell', 'Claude Code'],
+    },
+    {
+        name: 'Practices',
+        items: ['Agile/Scrum', 'Android development', 'Unit testing', 'OOP', 'LLM agents'],
+    },
+];
+
 const Skills = () => {
-    const skills = [
-        'Java',
-        'C#/.Net',
-        'Kotlin',
-        'JavaScript',
-        'Python',
-        'C++',
-        'MySQL',
-        'HTML/CSS',
-        'React',
-        'Node.js',
-        'Git/Github',
-        'Linux/Bash',
-        'Claude Code',
-        'Agile development',
-        'Android development',
-        'OOP',
-        'Unit testing'
-    ];
     return (
-        <div id='skills' className='section-div skills-div'>
-            <h2 className='section-titles'>SKILLS</h2>
-            <div className='skills-pill-div'>
-                {skills.map((skill, index) => (
-                    <div key={index} className='skill-pill'>
-                        {skill}    
+        <section id='skills' className='section-div'>
+            <p className='section-label'>// 02</p>
+            <h2 className='section-titles'>Skills</h2>
+            <div className='skills-grid'>
+                {skillGroups.map((group) => (
+                    <div key={group.name} className='win skill-group'>
+                        <div className='win-bar'>
+                            <span className='dot'></span><span className='dot'></span><span className='dot'></span>
+                            <span className='win-name'>{group.name.toLowerCase()}</span>
+                        </div>
+                        <ul className='skills-pill-div'>
+                            {group.items.map((skill) => (
+                                <li key={skill} className='skill-pill'>{skill}</li>
+                            ))}
+                        </ul>
                     </div>
                 ))}
             </div>
-        </div>
+        </section>
     );
 }
 

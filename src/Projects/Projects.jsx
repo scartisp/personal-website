@@ -21,8 +21,8 @@ const projects = [
         demoLabel: 'Watch demo',
     },
     {
-        title: 'Amazon Storefront Replica',
-        file: 'amazon.html',
+        title: 'ShopClone: E-commerce Storefront',
+        file: 'shopclone.js',
         duration: 'Jan 2026 – Apr 2026',
         tools: ['JavaScript', 'Jest', 'HTML5', 'CSS3'],
         description: 'A multi-page e-commerce app: search products, manage a cart, pick delivery dates, and track orders.',

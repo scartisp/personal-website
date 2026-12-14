@@ -26,6 +26,13 @@
   transition: transform 0.3s ease;
 }
 
+/* full-bleed screenshots, as opposed to padded logos */
+.project-image-cover {
+  object-fit: cover;
+  object-position: top left;
+  padding: 0;
+}
+
 .project-image-link:hover .project-image {
   transform: scale(1.04);
 }

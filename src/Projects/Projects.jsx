@@ -1,6 +1,6 @@
 import './projects.css'
 import harmoniaLogo from '../assets/harmoniaLogo.png'
-import amazon from '../assets/amazon.png'
+import shopclone from '../assets/shopclone.png'
 import voter from '../assets/voter.png'
 
 const projects = [
@@ -31,7 +31,8 @@ const projects = [
             'Fetched product data asynchronously from a REST API with event-driven DOM updates.',
             'Persisted state with localStorage; covered core logic with 15 Jest tests.',
         ],
-        image: amazon,
+        image: shopclone,
+        imageFit: 'cover',
         sourceCode: 'https://github.com/scartisp/amazon-project',
         demo: 'https://scartisp.github.io/amazon-project/amazon.html',
         demoLabel: 'Live site',
@@ -67,7 +68,7 @@ const Projects = () => {
                             <span className='win-name'>{project.file}</span>
                         </div>
                         <a href={project.demo} target="_blank" rel="noreferrer" className='project-image-link'>
-                            <img src={project.image} className='project-image' alt={`${project.title} preview`} />
+                            <img src={project.image} className={`project-image ${project.imageFit === 'cover' ? 'project-image-cover' : ''}`} alt={`${project.title} preview`} />
                         </a>
                         <div className='project-info'>
                             <p className='project-date'>{project.duration}</p>

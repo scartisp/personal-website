@@ -27,7 +27,7 @@ const About = () => {
                 <div className='win about-photo'>
                     <div className='win-bar'>
                         <span className='dot'></span><span className='dot'></span><span className='dot'></span>
-                        <span className='win-name'>workspace.jpg</span>
+                        <span className='win-name'>~/about</span>
                     </div>
                     <img src={coding} className='code-img' alt='Code on a monitor' />
                 </div>

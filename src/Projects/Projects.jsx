@@ -33,7 +33,7 @@ const projects = [
         ],
         image: amazon,
         sourceCode: 'https://github.com/scartisp/javascript-amazon-project',
-        demo: 'https://scartisp.github.io/javascript-amazon-project/amazon.html',
+        demo: 'https://scartisp.github.io/amazon-project/amazon.html',
         demoLabel: 'Live site',
     },
     {

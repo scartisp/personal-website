@@ -4,7 +4,7 @@ import './home.css'
 
 const stats = [
     { value: '4.0', label: 'GPA · CS @ USC' },
-    { value: '540+', label: 'automated tests in research code' },
+    { value: 'E-Z-GO', label: 'SWE intern · summer 2026' },
     { value: 'May 2027', label: 'graduation' },
 ];
 
@@ -44,8 +44,8 @@ simion cartis — cs senior, ai concentration{'\n\n'}
 [2026] swe intern     textron e-z-go{'\n'}
 [2026] researcher     usc mleg lab{'\n\n'}
 <span className='prompt'>$</span> ls stack/{'\n'}
-java  kotlin  c#  python{'\n'}
-react  docker  pytorch{'\n\n'}
+python  javascript  java{'\n'}
+react  github  claude-code{'\n\n'}
 <span className='prompt'>$</span> <span className='term-cursor'>█</span>
                     </pre>
                 </div>

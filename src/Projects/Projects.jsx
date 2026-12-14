@@ -32,7 +32,7 @@ const projects = [
             'Persisted state with localStorage; covered core logic with 15 Jest tests.',
         ],
         image: amazon,
-        sourceCode: 'https://github.com/scartisp/javascript-amazon-project',
+        sourceCode: 'https://github.com/scartisp/amazon-project',
         demo: 'https://scartisp.github.io/amazon-project/amazon.html',
         demoLabel: 'Live site',
     },

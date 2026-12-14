@@ -34,8 +34,6 @@ const projects = [
         image: shopclone,
         imageFit: 'cover',
         sourceCode: 'https://github.com/scartisp/amazon-project',
-        demo: 'https://scartisp.github.io/amazon-project/amazon.html',
-        demoLabel: 'Live site',
     },
     {
         title: 'Voter Turnout Visualization',
@@ -67,7 +65,7 @@ const Projects = () => {
                             <span className='dot'></span><span className='dot'></span><span className='dot'></span>
                             <span className='win-name'>{project.file}</span>
                         </div>
-                        <a href={project.demo} target="_blank" rel="noreferrer" className='project-image-link'>
+                        <a href={project.demo ?? project.sourceCode} target="_blank" rel="noreferrer" className='project-image-link'>
                             <img src={project.image} className={`project-image ${project.imageFit === 'cover' ? 'project-image-cover' : ''}`} alt={`${project.title} preview`} />
                         </a>
                         <div className='project-info'>
@@ -85,7 +83,9 @@ const Projects = () => {
                                 ))}
                             </div>
                             <div className='project-links'>
-                                <a href={project.demo} target="_blank" rel="noreferrer" className='project-link'>{project.demoLabel} ↗</a>
+                                {project.demo && (
+                                    <a href={project.demo} target="_blank" rel="noreferrer" className='project-link'>{project.demoLabel} ↗</a>
+                                )}
                                 <a href={project.sourceCode} target="_blank" rel="noreferrer" className='project-link'>Source ↗</a>
                             </div>
                         </div>

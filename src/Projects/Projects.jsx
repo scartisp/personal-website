@@ -1,9 +1,27 @@
 import './projects.css'
 import harmoniaLogo from '../assets/harmoniaLogo.png'
+import harmoniaGuitars from '../assets/harmonia-guitars.png'
 import shopclone from '../assets/shopclone.png'
 import voter from '../assets/voter.png'
 
 const projects = [
+    {
+        title: 'Harmonia Guitars',
+        file: 'harmonia-guitars.jsx',
+        duration: 'Oct 2026 – Present',
+        tools: ['React', 'Express', 'MongoDB', 'Mongoose', 'Joi', 'Multer'],
+        description: 'A full-stack guitar-practice web app: a React 19 frontend with client-side routing, and an Express REST API backed by MongoDB/Mongoose.',
+        highlights: [
+            'Built full create, read, update and delete for the song library, including multipart image uploads (Multer) and edits that send only the changed fields.',
+            'Wrote shared Joi validation for create and edit (allowed genres and techniques, up to 5 unique techniques), plus a YouTube link parser covering 4 formats used by both client and server.',
+        ],
+        image: harmoniaGuitars,
+        imageFit: 'cover',
+        sourceCode: 'https://github.com/scartisp/harmonia-guitars-frontend',
+        backendCode: 'https://github.com/scartisp/harmonia-guitars-backend',
+        demo: 'https://scartisp.github.io/harmonia-guitars-frontend/',
+        demoLabel: 'Live site',
+    },
     {
         title: 'Harmonia Music',
         file: 'harmonia.jar',
@@ -34,6 +52,8 @@ const projects = [
         image: shopclone,
         imageFit: 'cover',
         sourceCode: 'https://github.com/scartisp/amazon-project',
+        demo: 'https://scartisp.github.io/amazon-project/amazon.html',
+        demoLabel: 'Live site',
     },
     {
         title: 'Voter Turnout Visualization',
@@ -86,7 +106,12 @@ const Projects = () => {
                                 {project.demo && (
                                     <a href={project.demo} target="_blank" rel="noreferrer" className='project-link'>{project.demoLabel} ↗</a>
                                 )}
-                                <a href={project.sourceCode} target="_blank" rel="noreferrer" className='project-link'>Source ↗</a>
+                                <a href={project.sourceCode} target="_blank" rel="noreferrer" className='project-link'>
+                                    {project.backendCode ? 'Frontend' : 'Source'} ↗
+                                </a>
+                                {project.backendCode && (
+                                    <a href={project.backendCode} target="_blank" rel="noreferrer" className='project-link'>Backend ↗</a>
+                                )}
                             </div>
                         </div>
                     </article>

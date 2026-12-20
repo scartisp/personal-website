@@ -3,11 +3,15 @@ import './skills.css'
 const skillGroups = [
     {
         name: 'Languages',
-        items: ['Python', 'JavaScript', 'Java', 'C#', 'Kotlin', 'C++', 'MySQL', 'HTML/CSS', 'XML'],
+        items: ['Python', 'JavaScript', 'Java', 'C#', 'Kotlin', 'C++', 'SQL', 'HTML/CSS', 'XML'],
+    },
+    {
+        name: 'Databases',
+        items: ['MySQL', 'MongoDB'],
     },
     {
         name: 'Frameworks & Libraries',
-        items: ['PyTorch', '.NET', 'React', 'Node.js', 'Jest', 'JUnit', 'JavaFX'],
+        items: ['PyTorch', '.NET', 'React', 'Node.js', 'Express', 'Jest', 'JUnit', 'JavaFX'],
     },
     {
         name: 'Tools',
@@ -15,7 +19,7 @@ const skillGroups = [
     },
     {
         name: 'Practices',
-        items: ['Agile/Scrum', 'Android development', 'Unit testing', 'OOP', 'LLM agents'],
+        items: ['Agile/Scrum', 'REST APIs', 'Android development', 'Unit testing', 'OOP', 'LLM agents'],
     },
 ];
 

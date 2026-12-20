@@ -23,8 +23,9 @@ const Home = () => {
                     <h2 className='adjectives'>Software Engineer · AI Researcher</h2>
                     <p className='blurb'>
                         I ship production features and build AI systems that hold up.
-                        Last summer I owned an end-to-end Android feature at <strong>Textron E-Z-GO</strong>;
-                        now I'm building a sandboxed multi-agent LLM platform at USC's MLEG Lab.
+                        Last summer I built Android features at <strong>Textron E-Z-GO</strong>;
+                        now I'm building MatSynAgent, a sandboxed multi-agent LLM platform, at USC's MLEG Lab
+                        on a Magellan Scholar Grant.
                     </p>
                     <div className='home-cta'>
                         <a href='#experience' className='btn btn-primary'>See my work</a>

@@ -7,7 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Handjet:wght,ELSH@100..900,2&family=Mozilla+Text:wght@200..700&display=swap" rel="stylesheet">
+<!-- Handjet (name, headings) uses display=block: text stays invisible until the font arrives, so it never flashes in a fallback font.
+     Mozilla Text (body copy) keeps display=swap: readable text immediately matters more there than a brief font change. -->
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght,ELSH@100..900,2&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@200..700&display=swap" rel="stylesheet">
 
   <meta name="description" content="Simion Cartis — Computer Science senior at the University of South Carolina. Software engineer and AI researcher seeking new-grad SWE roles." />
   <meta name="theme-color" content="#0a0a0b" />
